@@ -1,0 +1,46 @@
+:root{color-scheme:light;--coral:#ff6f59;--blue:#2740d6;--deep:#1a2694;--sun:#ffe45c;--ink:#17103a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--blue);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,60px)}h2{font-size:clamp(30px,4.4vw,48px)}h3{font-size:28px}
+p{margin:0;max-width:34em}a{color:inherit}
+header,.intro,.games,.about,.contact,footer{padding-inline:max(5vw,20px,calc((100vw - 1240px)/2))}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px;border-radius:6px}
+
+header{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;justify-content:space-between;padding-block:18px}
+.logo{display:grid;place-items:center;height:44px}.logo svg{width:90px;height:36px;display:block}
+nav{display:flex;gap:4px}
+nav a{padding:10px 12px;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+
+.hero{display:grid;grid-template-rows:auto 1fr;height:100vh;height:100svh;min-height:600px;max-height:980px;background:linear-gradient(var(--coral) 50%,var(--deep) 0)}
+.intro{background:var(--coral);padding-top:clamp(88px,13vh,128px);padding-bottom:4px}
+.intro p{margin-top:12px;font-weight:500}
+.stage{position:relative;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+canvas:focus-visible{outline-width:2px;outline-offset:-6px}
+.hud{position:absolute;inset:auto 0 0;padding:0 20px 20px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;color:#fff;pointer-events:none}
+.hud p{font-weight:500}
+.hud button{pointer-events:auto}
+#play,.go{min-height:48px;padding:10px 26px;border:0;border-radius:14px;background:var(--sun);color:var(--ink);font-family:inherit;font-size:17px;font-weight:900;line-height:1.6;box-shadow:0 5px 0 #d9a90f;cursor:pointer;text-decoration:none;display:inline-block}
+#play:active,.go:active{transform:translateY(4px);box-shadow:0 1px 0 #d9a90f}
+
+.games{background:var(--deep);color:#fff;padding-block:clamp(56px,8vw,104px)}
+.shelf{margin-top:32px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+article{display:grid;grid-template-rows:auto 1fr;gap:22px}
+.poster{width:100%;height:clamp(230px,31vw,410px);display:block;border-radius:22px}
+article p{margin-top:8px}.tag{color:var(--sun);font-weight:500}
+.go{margin-top:18px}
+
+.about{background:var(--sun);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center;padding-block:clamp(56px,9vw,120px)}
+.about p{margin-top:16px}
+#turn{border:0;background:none;padding:0;color:var(--blue);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#turn svg{width:100%;aspect-ratio:200/80;display:block;transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+
+.contact{background:var(--coral);padding-block:clamp(56px,8vw,104px)}
+.contact p{margin-top:14px;font-size:20px;font-weight:500}.contact a{font-weight:900}
+footer{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding-block:26px}
+footer svg{width:70px;height:28px}footer a{margin-left:auto;padding:10px 0}
+
+@media(max-width:760px){.shelf,.about{grid-template-columns:minmax(0,1fr)}.poster{height:auto;aspect-ratio:16/10}nav a{padding:10px 9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#turn svg{transition:none}}
